@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eindhoven Station – Live Departure Board</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation / Header -->
+        <header class="main-header">
+            <div class="header-branding">
+                <div class="station-icon">
+                    <i class="fa-solid fa-train-subway"></i>
+                </div>
+                <div class="station-details">
+                    <h1>Eindhoven Station</h1>
+                    <p class="subtitle">Live Public Transport Departure Board</p>
+                </div>
+            </div>
+            
+            <!-- Real-time Diagnostics -->
+            <div class="diagnostics-panel">
+                <div class="status-indicator">
+                    <span class="status-dot pulsing" id="connection-status-dot"></span>
+                    <span id="connection-status-lbl">CONNECTING...</span>
+                </div>
+                <div class="clock-display" id="clock">12:00:00</div>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <section class="quick-stats-bar">
+            <div class="stat-card">
+                <span class="stat-label"><i class="fa-solid fa-arrows-spin"></i> ZMQ Messages</span>
+                <span class="stat-value" id="stat-zmq-msgs">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label"><i class="fa-solid fa-bullseye"></i> Eindhoven Hits</span>
+                <span class="stat-value" id="stat-ehv-hits">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label"><i class="fa-solid fa-clock"></i> Avg Delay</span>
+                <span class="stat-value" id="stat-avg-delay">0.0 min</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label"><i class="fa-solid fa-circle-check"></i> On-Time %</span>
+                <span class="stat-value" id="stat-ontime-pct">100%</span>
+            </div>
+        </section>
+
+        <!-- Dynamic Disruption Board -->
+        <div class="alerts-ticker-container hidden" id="disruption-banner">
+            <div class="ticker-prefix">
+                <i class="fa-solid fa-triangle-exclamation"></i> ALERTS
+            </div>
+            <div class="ticker-content" id="disruption-text">
+                No active disruption alerts for Eindhoven Station.
+            </div>
+        </div>
+
+        <!-- Toolbar: Search, Filters & Export -->
+        <section class="toolbar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="filter-input" placeholder="Search by line number or destination (e.g. 401 or Airport)...">
+            </div>
+            <div class="actions-group">
+                <button class="btn btn-export" id="btn-export-csv">
+                    <i class="fa-solid fa-file-csv"></i> Export CSV
+                </button>
+                <button class="btn btn-export" id="btn-export-json">
+                    <i class="fa-solid fa-code"></i> Export JSON
+                </button>
+            </div>
+        </section>
+
+        <!-- Main Content Area: Grouped Platform Cards -->
+        <main class="platforms-grid" id="platforms-container">
+            <!-- Platform boards will be dynamically injected here -->
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Waiting for data from NDOV Loket stream...</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <p>Eindhoven Station Departure Board &bull; Powered by NDOV Loket ZeroMQ Streams (BISON KV8 Turbo)</p>
+            <p class="timestamp" id="last-updated-lbl">Last Updated: Never</p>
+        </footer>
+    </div>
+
+    <!-- Script Entry -->
+    <script src="app.js"></script>
+</body>
+</html>
